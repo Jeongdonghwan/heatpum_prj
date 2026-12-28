@@ -1,0 +1,132 @@
+<nav class="subnav" aria-label="기술 페이지 안내"><div class="wrap"><a href="#cycle">케스케이드 사이클</a><a href="#apply">시스템 적용 예시</a><a href="#cost">경제성 분석</a></div></nav>
+
+<section class="sec" id="cycle">
+  <div class="wrap">
+    <h2 class="title reveal">케스케이드 사이클 탑재 히트펌프 시스템</h2>
+    <p class="intro reveal">냉매 회로가 두 개입니다. 저단 회로(R410a)가 바깥 공기에서 열을 모으고, 케스케이드 열교환기에서 그 열을 고단 회로(R134a)에 넘깁니다. 고단 압축기가 한 번 더 온도를 올려 온수 열교환기에서 물을 데우고, 온수 탱크에 65℃ 이상 고온수를 채웁니다.</p>
+    <figure class="diagram reveal">
+      <div class="dg-scroll">
+      <svg viewBox="0 0 1200 410" role="img" aria-labelledby="dg1t">
+        <title id="dg1t">공기열 열교환기 → 저단 압축기(R410a) → 케스케이드 열교환기 → 고단 압축기(R134a) → 온수 열교환기 → 온수 탱크 → 급탕·주방·난방</title>
+        <g class="air"><path d="M60 70v30M110 70v30M160 70v30"/><path d="M53 92l7 10 7-10M103 92l7 10 7-10M153 92l7 10 7-10"/></g>
+        <text x="110" y="58" class="t-s" text-anchor="middle">바깥 공기</text>
+        <!-- 저단 회로 -->
+        <path class="pipe low flow" d="M190 180H232V90H276M344 90H500V150"/>
+        <path class="pipe low flow" d="M500 250V320H110V250"/>
+        <!-- 고단 회로 -->
+        <path class="pipe high flow" d="M560 150V90H656M724 90H875V150"/>
+        <path class="pipe high flow" d="M875 250V320H560V250"/>
+        <!-- 물 -->
+        <path class="pipe hot flow" d="M950 180H1010"/>
+        <path class="pipe cold flow" d="M1010 240H950"/>
+        <path class="pipe hot flow" d="M1075 120V44"/>
+        <path class="pipe cold flow" d="M1075 372V290"/>
+        <!-- 기기 -->
+        <rect class="box" x="30" y="150" width="160" height="100"/><text x="110" y="194" text-anchor="middle">공기열 열교환기</text><text x="110" y="218" class="t-s" text-anchor="middle">(증발기)</text>
+        <circle class="comp" cx="310" cy="90" r="34"/><text x="310" y="96" text-anchor="middle" class="t-s">저단</text>
+        <text x="310" y="150" text-anchor="middle">저단 압축기</text><text x="310" y="172" text-anchor="middle" class="t-s t-low">R410a 냉매</text>
+        <rect class="box key" x="420" y="150" width="160" height="100"/><text x="500" y="194" text-anchor="middle">케스케이드</text><text x="500" y="218" text-anchor="middle">열교환기</text>
+        <circle class="comp hi" cx="690" cy="90" r="34"/><text x="690" y="96" text-anchor="middle" class="t-s">고단</text>
+        <text x="690" y="150" text-anchor="middle">고단 압축기</text><text x="690" y="172" text-anchor="middle" class="t-s t-high">R134a 냉매</text>
+        <rect class="box" x="800" y="150" width="150" height="100"/><text x="875" y="194" text-anchor="middle">온수 열교환기</text><text x="875" y="218" class="t-s" text-anchor="middle">(응축기)</text>
+        <rect class="tank" x="1010" y="120" width="130" height="170" rx="22"/><text x="1075" y="198" text-anchor="middle">온수 탱크</text><text x="1075" y="222" class="t-s t-high" text-anchor="middle">65℃ 이상</text>
+        <text x="1075" y="30" text-anchor="middle" class="t-s">급탕·주방·바닥난방·공간난방</text>
+        <text x="1075" y="398" text-anchor="middle" class="t-s">냉수 입구(직수)</text>
+        <rect class="tag" x="244" y="304" width="132" height="32" rx="2"/><text x="310" y="326" text-anchor="middle" class="t-s">팽창·수액기</text>
+        <rect class="tag" x="652" y="304" width="76" height="32" rx="2"/><text x="690" y="326" text-anchor="middle" class="t-s">팽창</text>
+        <text x="110" y="352" text-anchor="middle" class="t-s t-faint">제상 시 사방밸브로 역순환</text>
+        <text x="980" y="170" text-anchor="middle" class="t-xs">온수</text><text x="980" y="262" text-anchor="middle" class="t-xs">환수</text>
+      </svg>
+      </div>
+      <figcaption class="legend"><span class="lg low">저단 냉매 R410a</span><span class="lg high">고단 냉매 R134a</span><span class="lg hot">온수</span><span class="lg cold">냉수·환수</span></figcaption>
+    </figure>
+    <ul class="facts reveal">
+      <li><b>70℃</b>보조 열원 없이 고온수 생산</li>
+      <li><b>2단</b>저단·고단 압축기 케스케이드</li>
+      <li><b>연속 제상</b>2009년 특허, 겨울에도 운전</li>
+      <li><b>무연소</b>화재·폭발 위험과 배기가스 없음</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec gray" id="apply">
+  <div class="wrap">
+    <h2 class="title reveal">시스템 적용 예시 — 고급 숙박업(호텔 등)</h2>
+    <p class="intro reveal">윈스타 통합 시스템 한 대로 고온수 축열조와 냉수(브라인) 축열조를 함께 채웁니다. 객실의 욕조·샤워 온수, 온돌 바닥난방, 팬코일 냉난방과 식당 급탕을 사계절 공급합니다.</p>
+    <figure class="diagram white reveal">
+      <div class="dg-scroll">
+      <svg viewBox="0 0 1000 440" role="img" aria-labelledby="dg2t">
+        <title id="dg2t">고온수 축열조와 냉수·브라인 축열조를 윈스타 통합시스템이 채우고, 식당 급탕과 객실 온수·바닥난방·팬코일 냉난방으로 공급</title>
+        <rect class="panel" x="20" y="20" width="340" height="400" rx="4"/>
+        <path class="pipe hot flow" d="M325 105H450M450 90V330M450 90H580M450 200H580M450 270H580M450 330H580"/>
+        <path class="pipe cold flow" d="M325 355H580"/>
+        <path class="link" d="M190 150V175M190 285V310"/>
+        <rect class="box" x="45" y="60" width="290" height="90"/>
+        <text x="65" y="94">고온수 축열조</text><text x="65" y="122" class="t-s">사계절 상시 · 고온수 65℃ 이상 유지</text>
+        <rect class="box sys" x="45" y="175" width="290" height="110"/>
+        <text x="65" y="210" class="t-w">윈스타 통합시스템</text><text x="65" y="238" class="t-s t-w">바닥난방·급탕·공간냉난방</text><text x="65" y="262" class="t-s t-w">냉수(브라인) 동시 생산</text>
+        <rect class="box" x="45" y="310" width="290" height="90"/>
+        <text x="65" y="344">냉수·브라인 축열조</text><text x="65" y="372" class="t-s">브라인 0 ~ -15℃ · 냉수 5 ~ 12℃</text>
+        <rect class="room" x="560" y="165" width="420" height="215" rx="4"/>
+        <text x="968" y="400" text-anchor="end" class="t-s t-faint">객실마다 같은 구성</text>
+        <rect class="out" x="580" y="68" width="300" height="44"/><text x="600" y="96">식당 온수(급탕)</text>
+        <rect class="out" x="580" y="178" width="300" height="44"/><text x="600" y="206">온수 — 욕조·샤워기</text>
+        <rect class="out" x="580" y="248" width="300" height="44"/><text x="600" y="276">바닥(온돌) 난방</text>
+        <rect class="out" x="580" y="318" width="300" height="48"/><text x="600" y="348">팬코일 공간 냉난방</text>
+      </svg>
+      </div>
+      <figcaption class="legend"><span class="lg hot">고온수 65℃ 이상</span><span class="lg cold">냉수 5~12℃ · 브라인</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <h2 class="title reveal">경제성 분석</h2>
+    <h3 class="sub-title reveal">건물 난방 기준 — 연료별 비용 비교</h3>
+    <p class="cap reveal">난방면적 165㎡, 하루 10시간 가동, 하루 필요 열량 250,000kcal, 30일 기준 · 열효율 전기 95%·화석연료 80% · 기본료 별도</p>
+    <div class="table-wrap reveal">
+      <table class="econ">
+        <thead><tr><th scope="col">항목</th><th scope="col" class="me">윈스타 히트펌프</th><th scope="col">심야전기</th><th scope="col">일반전기</th><th scope="col">도시가스</th><th scope="col">등유 보일러</th><th scope="col">LPG 보일러</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">총발열량 (kcal/h)</th><td class="me">2,752</td><td>860</td><td>860</td><td>10,500</td><td>8,950</td><td>15,000</td></tr>
+          <tr><th scope="row">유효발열량 (kcal/h)</th><td class="me">2,614</td><td>817</td><td>817</td><td>8,400</td><td>7,160</td><td>12,000</td></tr>
+          <tr><th scope="row">하루 연료 사용량</th><td class="me">96kWh</td><td>306kWh</td><td>306kWh</td><td>30Nm³</td><td>35ℓ</td><td>21kg</td></tr>
+          <tr><th scope="row">단가 (원)</th><td class="me">104</td><td>71</td><td>104</td><td>850</td><td>950</td><td>2,700</td></tr>
+          <tr><th scope="row">하루 운전비 (원)</th><td class="me">9,945</td><td>21,726</td><td>31,824</td><td>25,298</td><td>33,170</td><td>56,250</td></tr>
+          <tr><th scope="row">한 달 운전비 (원)</th><td class="me">298,348</td><td>651,775</td><td>954,712</td><td>758,929</td><td>995,112</td><td>1,687,500</td></tr>
+          <tr class="hl"><th scope="row">윈스타로 바꿀 때 절감률</th><td class="me">비교 기준</td><td>54%</td><td>69%</td><td>61%</td><td>70%</td><td>82%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">현장 여건과 당사 운전 조건에 따라 달라질 수 있습니다.</p>
+
+    <div class="cost-grid">
+      <div class="reveal cost-box line">
+        <h3 class="sub-title">골프장 급탕 기준 — 연료별 하루 운전비</h3>
+        <p class="cap">하루 531,000kcal 생산 · AHP-150H 10시간 운전 · 2022년 1월 단가</p>
+        <ul class="bars">
+          <li class="me" style="--w:15.7%"><span>윈스타 히트펌프</span><i></i><b>22,445원</b></li>
+          <li style="--w:28.4%"><span>심야전기</span><i></i><b>40,491원</b></li>
+          <li style="--w:37.2%"><span>도시가스</span><i></i><b>53,000원</b></li>
+          <li style="--w:40%"><span>LPG</span><i></i><b>56,980원</b></li>
+          <li style="--w:47.2%"><span>일반전기</span><i></i><b>67,334원</b></li>
+          <li style="--w:100%"><span>경유</span><i></i><b>142,600원</b></li>
+        </ul>
+      </div>
+      <div class="reveal saves line">
+        <h3 class="sub-title">설치 전후 1년 실제 운전비</h3>
+        <div class="save"><b>써닝포인트CC</b><span>1억 4,916만 → 5,327만 원</span><strong><span data-count="64.2">0</span>%↓</strong></div>
+        <div class="save"><b>썬밸리CC</b><span>9,783만 → 4,083만 원</span><strong><span data-count="58.2">0</span>%↓</strong></div>
+        <div class="save"><b>남촌CC</b><span>3,118만 → 1,419만 원</span><strong><span data-count="55">0</span>%↓</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap contact-in reveal">
+    <div><h2>우리 시설 절감액이 궁금하다면</h2><p>지금 쓰시는 연료와 한 해 연료비를 알려주시면 같은 규모 기록으로 계산해 드립니다.</p></div>
+    <div class="contact-r"><a class="tel" href="tel:043-532-8895">043-532-8895</a><a class="btn red" href="contact.html">문의 안내</a></div>
+  </div>
+</section>
