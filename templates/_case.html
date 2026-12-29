@@ -1,0 +1,13 @@
+<section class="sec">
+  <div class="wrap post">
+    <p class="post-meta"><time>{{ p.ym }}</time>{% if p.summary %} · {{ p.summary }}{% endif %}</p>
+    <h2 class="post-title">{{ p.title }}</h2>
+    {% for x in paras %}<p>{{ x }}</p>
+    {% endfor %}
+    {% if photos %}<div class="post-photos">
+      {% for ph in photos %}<img src="{{ ph.path }}" width="{{ ph.w }}" height="{{ ph.h }}" alt="{{ p.title }} 시공 사진 {{ loop.index }}" loading="lazy">
+      {% endfor %}</div>
+    {% elif p.cover %}<div class="post-photos"><img src="{{ p.cover }}" alt="{{ p.title }}"></div>{% endif %}
+    <p class="post-back"><a class="btn line" href="cases.html">시공사례 목록</a></p>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+<ul class="news">
+{%- for r in rows %}
+      <li class="reveal"><a href="case-{{ r.id }}.html">{% if r.thumb %}<img src="{{ r.thumb }}" alt="{{ r.title }}" loading="lazy">{% endif %}<div><time>{{ r.ym }}</time><b>{{ r.title }}</b><p>{{ r.summary }}</p></div></a></li>
+{%- endfor %}
+    </ul>

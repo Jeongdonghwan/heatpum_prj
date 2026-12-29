@@ -1,2 +1,6 @@
 hwinstar_site.zip
 assets/
+data.db
+uploads/
+__pycache__/
+.env

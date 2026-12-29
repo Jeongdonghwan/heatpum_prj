@@ -1,0 +1,10 @@
+{% include "_admin_head.html" %}
+<form class="box" method="post" style="max-width:380px;margin:80px auto">
+  <img src="/img/logo.webp" width="217" height="43" alt="윈스타히트펌프">
+  <h1 style="font-size:20px;margin:18px 0 4px">시공사례 관리</h1>
+  {% if err %}<p class="msg err">{{ err }}</p>{% endif %}
+  <label for="id">아이디</label><input type="text" id="id" name="id" autocomplete="username" required>
+  <label for="pw">비밀번호</label><input type="password" id="pw" name="pw" autocomplete="current-password" required>
+  <div class="acts"><button class="btn red" type="submit">로그인</button></div>
+</form>
+</div></body></html>

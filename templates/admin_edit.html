@@ -1,0 +1,24 @@
+{% include "_admin_head.html" %}
+<div class="adm-top"><h1>{{ '시공사례 고치기' if p else '새 시공사례' }}</h1><a class="x" href="/admin">목록으로</a>{% if p %}<a class="x" href="/case-{{ p.id }}.html" target="_blank">홈페이지에서 보기</a>{% endif %}</div>
+{% if saved %}<p class="msg">저장했습니다.</p>{% endif %}
+<form class="box" method="post" enctype="multipart/form-data">
+  <label for="title">현장 이름</label><input type="text" id="title" name="title" value="{{ p.title if p }}" placeholder="예: 오션힐스영천CC 27홀" required>
+  <label for="ym">시공 시기 <small>예: 2025.03</small></label><input type="text" id="ym" name="ym" value="{{ p.ym if p }}" pattern="\d{4}\.\d{2}" placeholder="2025.03" required>
+  <label for="summary">한 줄 요약 <small>목록 카드에 나옵니다 — 지역 · 모델·대수 · 탱크·절감률</small></label>
+  <input type="text" id="summary" name="summary" value="{{ p.summary if p }}" placeholder="경북 영천 · AHP-200H 5대 · 온수탱크 52톤">
+  <label for="body">본문 <small>빈 줄로 문단을 나눕니다</small></label>
+  <textarea id="body" name="body" placeholder="기존 설비, 설치한 장비, 공사 기간, 설치 후 연료비 변화 등을 적어 주세요.">{{ p.body if p }}</textarea>
+  <label>사진</label>
+  {% if photos %}<div class="ph">
+    {% for ph in photos %}<figure><img src="/{{ ph.path }}" alt="">
+      <label><input type="radio" name="first" value="{{ ph.id }}"{% if loop.first %} checked{% endif %}> 대표</label>
+      <label><input type="checkbox" name="del" value="{{ ph.id }}"> 삭제</label></figure>
+    {% endfor %}</div>{% endif %}
+  <label for="photos"><small>사진 추가 — 여러 장을 한 번에 고를 수 있습니다. 첫 사진이 목록 대표 사진이 됩니다.</small></label>
+  <input type="file" id="photos" name="photos" accept="image/*" multiple>
+  <label class="chk"><input type="checkbox" name="published" value="1"{% if not p or p.published %} checked{% endif %}> 홈페이지에 공개</label>
+  <div class="acts"><button class="btn red" type="submit">저장</button>
+  {% if p %}<button class="del" type="submit" form="delf">이 글 삭제</button>{% endif %}</div>
+</form>
+{% if p %}<form id="delf" method="post" action="/admin/{{ p.id }}/delete" onsubmit="return confirm('이 시공사례와 사진을 모두 삭제할까요?')"></form>{% endif %}
+</div></body></html>

@@ -370,3 +370,16 @@ html{scroll-padding-top:140px}
   .sub-bg{animation:none}
   .splash{display:none!important}
 }
+
+/* 시공사례 글 (어드민에서 작성) */
+.news li>a{display:block;height:100%}
+.post{max-width:880px}
+.post-meta{font-size:14px;color:var(--sub)}.post-meta time{background:var(--red);color:#fff;font-weight:700;font-size:12.5px;padding:3px 9px;margin-right:6px}
+.post-title{font-size:clamp(24px,3vw,32px);margin:10px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.post>p{margin-bottom:1em;font-size:17px}
+.post-photos{display:grid;gap:14px;margin:28px 0}
+.post-photos img{width:100%}
+.post-back{margin-top:36px;text-align:center}
+.post-photos{grid-template-columns:1fr 1fr}.post-photos img{aspect-ratio:4/3;object-fit:cover;height:auto}
+.post-photos img:first-child{grid-column:1/-1;aspect-ratio:auto;object-fit:contain;max-height:720px;background:var(--gray)}
+@media(max-width:640px){.post-photos{grid-template-columns:1fr}}

@@ -1,0 +1,15 @@
+{% include "_admin_head.html" %}
+<div class="adm-top"><h1>시공사례 관리</h1><a class="x" href="/cases.html" target="_blank">홈페이지에서 보기</a><a class="x" href="/admin/logout">로그아웃</a><a class="btn red" href="/admin/new">새 글 쓰기</a></div>
+<div class="box">
+<table>
+  <thead><tr><th>사진</th><th>현장</th><th>시공 시기</th><th>요약</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr>
+    <td>{% if r.thumb %}<img src="/{{ r.thumb }}" alt="">{% endif %}</td>
+    <td><a href="/admin/{{ r.id }}">{{ r.title }}</a></td><td>{{ r.ym }}</td><td>{{ r.summary }}</td>
+    <td>{% if not r.published %}<span class="off">숨김</span>{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="5">아직 글이 없습니다.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+</div></body></html>
