@@ -7,6 +7,7 @@ from pathlib import Path
 from flask import Flask, abort, g, redirect, render_template, request, send_from_directory, session, url_for
 from markupsafe import Markup, escape
 from PIL import Image, ImageOps
+from werkzeug.security import check_password_hash, generate_password_hash
 
 import build
 
@@ -48,6 +49,7 @@ def init_db():
       id INTEGER PRIMARY KEY, title TEXT NOT NULL, ym TEXT NOT NULL, summary TEXT DEFAULT '',
       body TEXT DEFAULT '', cover TEXT DEFAULT '', published INTEGER DEFAULT 1,
       created TEXT DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
     CREATE TABLE IF NOT EXISTS photos(
       id INTEGER PRIMARY KEY, post_id INTEGER REFERENCES posts(id) ON DELETE CASCADE,
       path TEXT NOT NULL, w INTEGER, h INTEGER, sort INTEGER DEFAULT 0);
@@ -126,11 +128,35 @@ def login_required(f):
     return inner
 
 
+def pw_ok(pw):
+    row = db().execute("SELECT v FROM settings WHERE k='pw_hash'").fetchone()
+    return check_password_hash(row["v"], pw) if row else pw == ADMIN_PW  # 바꾸기 전엔 .env/서비스의 ADMIN_PW
+
+
+@app.route("/admin/password", methods=["GET", "POST"])
+@login_required
+def password():
+    msg = err = None
+    if request.method == "POST":
+        f = request.form
+        if not pw_ok(f.get("cur", "")):
+            err = "지금 비밀번호가 틀렸습니다."
+        elif len(f.get("new", "")) < 8:
+            err = "새 비밀번호는 8자 이상으로 해 주세요."
+        elif f["new"] != f.get("new2"):
+            err = "새 비밀번호 두 칸이 다릅니다."
+        else:
+            db().execute("INSERT OR REPLACE INTO settings(k,v) VALUES('pw_hash',?)", (generate_password_hash(f["new"]),))
+            db().commit()
+            msg = "비밀번호를 바꿨습니다. 다음 로그인부터 새 비밀번호를 쓰세요."
+    return render_template("admin_password.html", msg=msg, err=err)
+
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def login():
     err = None
     if request.method == "POST":
-        if request.form.get("id") == ADMIN_ID and request.form.get("pw") == ADMIN_PW:
+        if request.form.get("id") == ADMIN_ID and pw_ok(request.form.get("pw", "")):
             session["admin"] = True
             return redirect(url_for("admin"))
         err = "아이디 또는 비밀번호가 틀렸습니다."
